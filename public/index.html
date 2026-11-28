@@ -1,0 +1,232 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <title>ChamaSave — Kenyan Chama &amp; SACCO Management</title> <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)" /> <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin /> <link href="[https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap)" rel="stylesheet" /> <style> :root { --g900: #064e3b; --g700: #047857; --g600: #059669; --g500: #10b981; --g100: #d1fae5; --g50: #ecfdf5; --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569; --line: #e2e8f0; --err: #b91c1c; --err-bg: #fef2f2; --warn: #b45309; --warn-bg: #fffbeb; --info: #1d4ed8; --info-bg: #eff6ff; } * { box-sizing: border-box; margin: 0; padding: 0; } body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; } .wrap { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; } header { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; } .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; flex-wrap: wrap; } .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 800; font-size: 1.25rem; color: var(--g900); text-decoration: none; } .brand-mark { width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, var(--g700), var(--g500)); color: #fff; display: grid; place-items: center; font-weight: 800; } .nav-links { display: flex; gap: 1.1rem; flex-wrap: wrap; font-size: 0.9rem; font-weight: 600; } .nav-links a { color: var(--muted); text-decoration: none; } .nav-links a:hover { color: var(--g700); } .nav-right { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; font-size: 0.85rem; } .health-pill { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.7rem; border-radius: 999px; font-weight: 600; border: 1px solid var(--line); background: var(--bg); color: var(--muted); } .health-pill.online { background: var(--g50); border-color: var(--g100); color: var(--g700); } .health-pill.offline { background: var(--err-bg); border-color: #fecaca; color: var(--err); } .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; } .auth-box { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.7rem; border-radius: 8px; background: var(--g50); color: var(--g900); font-weight: 600; } .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.55rem 1rem; border-radius: 8px; border: 1px solid transparent; font-family: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: 0.15s ease; text-decoration: none; } .btn-primary { background: var(--g700); color: #fff; } .btn-primary:hover { background: var(--g900); } .btn-outline { background: #fff; color: var(--g700); border-color: var(--g600); } .btn-outline:hover { background: var(--g50); } .btn-sm { padding: 0.3rem 0.6rem; font-size: 0.78rem; border-radius: 6px; } .btn-danger { background: #fff; color: var(--err); border-color: #fca5a5; } .btn-danger:hover { background: var(--err-bg); } .hero { background: linear-gradient(135deg, var(--g900) 0%, var(--g700) 65%, var(--g600) 100%); color: #fff; padding: 3.25rem 0; } .hero-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; align-items: center; } .eyebrow { display: inline-block; background: rgba(255, 255, 255, 0.14); padding: 0.3rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.9rem; } .hero h1 { font-size: clamp(2rem, 4vw, 2.85rem); line-height: 1.15; font-weight: 800; margin-bottom: 0.85rem; } .hero p { color: #d1fae5; font-size: 1.02rem; max-width: 58ch; margin-bottom: 1.5rem; } .hero-actions { display: flex; gap: 0.85rem; flex-wrap: wrap; } .hero .btn-outline { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.45); } .hero .btn-outline:hover { background: rgba(255,255,255,0.2); } .hero-card { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 14px; padding: 1.35rem; backdrop-filter: blur(6px); } .hero-card h2 { font-size: 1.05rem; margin-bottom: 0.65rem; } .hero-card ul { list-style: none; font-size: 0.9rem; color: var(--g100); display: grid; gap: 0.5rem; } section.block { padding: 2.25rem 0; } .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.1rem; flex-wrap: wrap; } .sec-head h2 { font-size: 1.45rem; font-weight: 800; color: var(--g900); } .sec-head p { color: var(--muted); font-size: 0.9rem; } .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; } .kpi { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--g600); border-radius: 12px; padding: 1.25rem; } .kpi-label { font-size: 0.82rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; } .kpi-val { font-size: 1.75rem; font-weight: 800; color: var(--g900); margin-top: 0.25rem; } .kpi-sub { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; } .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; } .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; } .card h3 { font-size: 1.05rem; font-weight: 700; color: var(--g900); margin-bottom: 0.85rem; } .form-grid { display: grid; gap: 0.75rem; } .field { display: flex; flex-direction: column; gap: 0.3rem; } .field label { font-size: 0.82rem; font-weight: 600; color: var(--ink); } .field input, .field select, .field textarea { width: 100%; padding: 0.55rem 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 0.9rem; background: #fff; color: var(--ink); } .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--g600); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18); } .feedback { margin-top: 0.65rem; padding: 0.55rem 0.75rem; border-radius: 8px; font-size: 0.84rem; font-weight: 600; display: none; } .feedback.show { display: block; } .feedback.ok { background: var(--g50); color: var(--g700); border: 1px solid var(--g100); } .feedback.err { background: var(--err-bg); color: var(--err); border: 1px solid #fecaca; } .table-wrap { width: 100%; overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 12px; } table { width: 100%; border-collapse: collapse; font-size: 0.88rem; } th, td { padding: 0.75rem 0.9rem; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; } th { background: var(--g50); color: var(--g900); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; } tr:last-child td { border-bottom: none; } .empty-row { text-align: center; color: var(--muted); padding: 1.5rem; } .badge { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; text-transform: capitalize; } .b-pending { background: var(--warn-bg); color: var(--warn); } .b-approved { background: var(--g50); color: var(--g700); } .b-rejected { background: var(--err-bg); color: var(--err); } .b-repaid { background: var(--info-bg); color: var(--info); } .actions-cell { display: flex; gap: 0.4rem; align-items: center; } .actions-cell select { padding: 0.25rem 0.4rem; font-size: 0.78rem; border-radius: 6px; border: 1px solid #cbd5e1; } footer { background: var(--g900); color: var(--g100); padding: 1.5rem 0; margin-top: 2rem; font-size: 0.88rem; } .foot-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; } @media (max-width: 900px) { .hero-grid, .grid-2, .kpis { grid-template-columns: 1fr; } } @media (max-width: 600px) { .nav { padding: 0.5rem 0; } .nav-links { width: 100%; order: 3; gap: 0.85rem; } } </style> </head> <body> <header> <div class="wrap nav"> <a class="brand" href="#top"> <span class="brand-mark">CS</span> <span>ChamaSave</span> </a> <nav class="nav-links" aria-label="Primary"> <a href="#dashboard">Dashboard</a> <a href="#members">Members</a> <a href="#deposits">Deposits</a> <a href="#loans">Loans</a> <a href="#auth">Account</a> <a href="#contact">Contact</a> </nav> <div class="nav-right"> <span id="health-indicator" class="health-pill" data-bera-health> <span class="dot"></span> <span id="health-text">Checking API…</span> </span> <div id="auth-status" class="auth-box" data-bera-auth-status> <span id="auth-label">Signed out</span> <a href="#auth" id="login-jump" class="btn btn-sm btn-outline">Login</a> <button type="button" id="logout-btn" class="btn btn-sm btn-outline" style="display:none;">Logout</button> </div> </div> </div> </header> <section id="top" class="hero"> <div class="wrap hero-grid"> <div> <span class="eyebrow">Kenyan Chama &amp; SACCO Platform</span> <h1>Grow Together. Save Smarter. Empower Every Member.</h1> <p>ChamaSave helps Kenyan investment groups, merry-go-rounds, and SACCOs track member profiles, M-Pesa &amp; bank deposits, loan approvals, and enquiries in one transparent ledger.</p> <div class="hero-actions"> <a href="#auth" class="btn btn-primary">Join or Sign In</a> <a href="#deposits" class="btn btn-outline">Record Deposit</a> </div> </div> <div class="hero-card"> <h2>Built for Kenyan Savings Groups</h2> <ul> <li>Instant KSh savings &amp; loan portfolio tracking</li> <li>M-Pesa, cash, and bank deposit reconciliation</li> <li>Clear loan lifecycle: pending, approved, rejected, repaid</li> <li>Direct member &amp; prospective SACCO enquiries</li> </ul> </div> </div> </section> <section id="dashboard" class="block"> <div class="wrap"> <div class="sec-head"> <div> <h2>Live SACCO Dashboard</h2> <p>Real-time metrics calculated directly from database records.</p> </div> <button type="button" id="refresh-all" class="btn btn-sm btn-outline">Refresh Data</button> </div> <div class="kpis"> <div class="kpi"> <div class="kpi-label">Total Members</div> <div id="kpi-members" class="kpi-val">0</div> <div class="kpi-sub">Registered chama &amp; SACCO members</div> </div> <div class="kpi"> <div class="kpi-label">Total Savings</div> <div id="kpi-savings" class="kpi-val">KSh 0</div> <div class="kpi-sub">Cumulative member deposits</div> </div> <div class="kpi"> <div class="kpi-label">Active Loans</div> <div id="kpi-loans" class="kpi-val">KSh 0</div> <div class="kpi-sub" id="kpi-loans-sub">0 pending / approved loans</div> </div> </div> </div> </section> <section id="auth" class="block"> <div class="wrap"> <div class="sec-head"> <div> <h2>Member Registration &amp; Login</h2> <p>Register a new member account or sign in with your email and password.</p> </div> </div> <div class="grid-2"> <div class="card"> <h3>Register Member</h3> <form id="register-form" data-bera-form="register" class="form-grid"> <div class="field"> <label for="reg-name">Full Name</label> <input id="reg-name" name="name" type="text" placeholder="Wanjiku Kamau" required /> </div> <div class="field"> <label for="reg-email">Email Address</label> <input id="reg-email" name="email" type="email" placeholder="wanjiku@chamasave.co.ke" required /> </div> <div class="field"> <label for="reg-phone">Phone Number</label> <input id="reg-phone" name="phone" type="tel" placeholder="+254712345678" required /> </div> <div class="field"> <label for="reg-password">Password</label> <input id="reg-password" name="password" type="password" placeholder="Create password" required /> </div> <button type="submit" class="btn btn-primary">Create Account</button> </form> <div id="register-msg" class="feedback" role="status"></div> </div> <div class="card"> <h3>Member Login</h3> <form id="login-form" data-bera-form="login" class="form-grid"> <div class="field"> <label for="login-email">Email Address</label> <input id="login-email" name="email" type="email" placeholder="wanjiku@chamasave.co.ke" required /> </div> <div class="field"> <label for="login-password">Password</label> <input id="login-password" name="password" type="password" placeholder="Enter your password" required /> </div> <button type="submit" class="btn btn-primary">Sign In</button> </form> <div id="login-msg" class="feedback" role="status"></div> </div> </div> </div> </section> <section id="members" class="block"> <div class="wrap"> <div class="sec-head"> <div> <h2>Members Directory</h2> <p>All registered members loaded from the SACCO database.</p> </div> </div> <div data-bera-list="users" id="users-list"></div> </div> </section> <section id="deposits" class="block"> <div class="wrap"> <div class="sec-head"> <div> <h2>Savings Deposits</h2> <p>Log member contributions in KSh via M-Pesa, cash, or bank transfer.</p> </div> </div> <div class="grid-2"> <div class="card"> <h3>Record Deposit</h3> <form id="deposit-form" data-bera-form="deposits" class="form-grid"> <div class="field"> <label for="dep-email">Member Email</label> <input id="dep-email" name="memberEmail" type="email" placeholder="wanjiku@chamasave.co.ke" required /> </div> <div class="field"> <label for="dep-amount">Amount (KSh)</label> <input id="dep-amount" name="amount" type="number" min="1" step="any" placeholder="5000" required /> </div> <div class="field"> <label for="dep-method">Payment Method</label> <select id="dep-method" name="method" required> <option value="M-Pesa">M-Pesa</option> <option value="cash">cash</option> <option value="bank">bank</option> </select> </div> <button type="submit" class="btn btn-primary">Save Deposit</button> </form> <div id="deposit-msg" class="feedback" role="status"></div> </div> <div class="card"> <h3>Deposits Ledger</h3> <div data-bera-list="deposits" id="deposits-list"></div> </div> </div> </div> </section> <section id="loans" class="block"> <div class="wrap"> <div class="sec-head"> <div> <h2>Member Loans</h2> <p>Apply for loans and update statuses across pending, approved, rejected, and repaid.</p> </div> </div> <div class="grid-2"> <div class="card"> <h3>Request Loan</h3> <form id="loan-form" data-bera-form="loans" class="form-grid"> <div class="field"> <label for="loan-email">Member Email</label> <input id="loan-email" name="memberEmail" type="email" placeholder="wanjiku@chamasave.co.ke" required /> </div> <div class="field"> <label for="loan-amount">Amount (KSh)</label> <input id="loan-amount" name="amount" type="number" min="1" step="any" placeholder="25000" required /> </div> <div class="field"> <label for="loan-reason">Reason</label> <input id="loan-reason" name="reason" type="text" placeholder="School fees / Agribusiness stock" required /> </div> <button type="submit" class="btn btn-primary">Submit Loan Request</button> </form> <div id="loan-msg" class="feedback" role="status"></div> </div> <div class="card"> <h3>Loans Register</h3> <div data-bera-list="loans" id="loans-list"></div> </div> </div> </div> </section> <section id="contact" class="block"> <div class="wrap"> <div class="sec-head"> <div> <h2>Contact &amp; Enquiries</h2> <p>Have questions about joining a chama or SACCO governance? Send us a message.</p> </div> </div> <div class="grid-2"> <div class="card"> <h3>Send an Enquiry</h3> <form id="enquiry-form" data-bera-form="enquiries" class="form-grid"> <div class="field"> <label for="enq-name">Your Name</label> <input id="enq-name" name="name" type="text" placeholder="Otieno Odhiambo" required /> </div> <div class="field"> <label for="enq-phone">Phone Number</label> <input id="enq-phone" name="phone" type="tel" placeholder="+254722000111" required /> </div> <div class="field"> <label for="enq-message">Message</label> <textarea id="enq-message" name="message" rows="3" placeholder="How can our group onboard 35 members?" required></textarea> </div> <button type="submit" class="btn btn-primary">Send Enquiry</button> </form> <div id="enquiry-msg" class="feedback" role="status"></div> </div> <div class="card"> <h3>Recent Enquiries</h3> <div data-bera-list="enquiries" id="enquiries-list"></div> </div> </div> </div> </section> <footer> <div class="wrap foot-inner"> <span><strong>ChamaSave</strong> — Empowering Kenyan Chamas &amp; SACCOs</span> <span>Nairobi, Kenya &bull; Transparent Group Savings &amp; Credit</span> </div> </footer> <script> (function () { const fmtKsh = (n) => 'KSh ' + Number(n || 0).toLocaleString('en-KE', { maximumFractionDigits: 2 }); const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); let state = { users: [], deposits: [], loans: [], enquiries: [], currentUser: null }; function setFeedback(el, msg, ok) { if (!el) return; el.textContent = msg; el.className = 'feedback show ' + (ok ? 'ok' : 'err'); } function renderAuthStatus() { const label = document.getElementById('auth-label'); const logoutBtn = document.getElementById('logout-btn'); const loginJump = document.getElementById('login-jump'); if (state.currentUser) { const name = state.currentUser.name || state.currentUser.email || 'Member'; label.textContent = 'Signed in: ' + name; logoutBtn.style.display = 'inline-flex'; loginJump.style.display = 'none'; } else { label.textContent = 'Signed out'; logoutBtn.style.display = 'none'; loginJump.style.display = 'inline-flex'; } } function renderDashboard() { document.getElementById('kpi-members').textContent = state.users.length; const totalSavings = state.deposits.reduce((sum, d) => sum + (Number(d.amount) || 0), 0); document.getElementById('kpi-savings').textContent = fmtKsh(totalSavings); const activeLoans = state.loans.filter((l) => l.status === 'pending' || l.status === 'approved'); const activeTotal = activeLoans.reduce((sum, l) => sum + (Number(l.amount) || 0), 0); document.getElementById('kpi-loans').textContent = fmtKsh(activeTotal); document.getElementById('kpi-loans-sub').textContent = activeLoans.length + ' active (pending/approved)'; } function renderUsers() { const box = document.getElementById('users-list'); if (!state.users.length) { box.innerHTML = '<div class="table-wrap"><div class="empty-row">No members registered yet.</div></div>'; return; } const rows = state.users.map((u) => ` <tr> <td>${esc(u.id)}</td> <td><strong>${esc(u.name)}</strong></td> <td>${esc(u.email)}</td> <td>${esc(u.phone)}</td> <td class="actions-cell"> <button type="button" class="btn btn-sm btn-danger" data-del-user="${esc(u.id)}">Delete</button> </td> </tr>`).join(''); box.innerHTML = `<div class="table-wrap"><table> <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Actions</th></tr></thead> <tbody>${rows}</tbody> </table></div>`; } function renderDeposits() { const box = document.getElementById('deposits-list'); if (!state.deposits.length) { box.innerHTML = '<div class="table-wrap"><div class="empty-row">No deposits recorded yet.</div></div>'; return; } const rows = state.deposits.map((d) => ` <tr> <td>${esc(d.id)}</td> <td>${esc(d.memberEmail)}</td> <td><strong>${esc(fmtKsh(d.amount))}</strong></td> <td>${esc(d.method)}</td> <td class="actions-cell"> <button type="button" class="btn btn-sm btn-danger" data-del-deposit="${esc(d.id)}">Delete</button> </td> </tr>`).join(''); box.innerHTML = `<div class="table-wrap"><table> <thead><tr><th>ID</th><th>Member</th><th>Amount</th><th>Method</th><th>Actions</th></tr></thead> <tbody>${rows}</tbody> </table></div>`; } function renderLoans() { const box = document.getElementById('loans-list'); if (!state.loans.length) { box.innerHTML = '<div class="table-wrap"><div class="empty-row">No loan applications yet.</div></div>'; return; } const statuses = ['pending', 'approved', 'rejected', 'repaid']; const rows = state.loans.map((l) => { const st = statuses.includes(l.status) ? l.status : 'pending'; const opts = statuses.map((s) => `<option value="${s}" ${s === st ? 'selected' : ''}>${s}</option>`).join(''); return ` <tr> <td>${esc(l.id)}</td> <td>${esc(l.memberEmail)}</td> <td><strong>${esc(fmtKsh(l.amount))}</strong></td> <td>${esc(l.reason)}</td> <td><span class="badge b-${esc(st)}">${esc(st)}</span></td> <td class="actions-cell"> <select aria-label="Change loan status" data-loan-status="${esc(l.id)}">${opts}</select> <button type="button" class="btn btn-sm btn-danger" data-del-loan="${esc(l.id)}">Delete</button> </td> </tr>`; }).join(''); box.innerHTML = `<div class="table-wrap"><table> <thead><tr><th>ID</th><th>Member</th><th>Amount</th><th>Reason</th><th>Status</th><th>Update</th></tr></thead> <tbody>${rows}</tbody> </table></div>`; } function renderEnquiries() { const box = document.getElementById('enquiries-list'); if (!state.enquiries.length) { box.innerHTML = '<div class="table-wrap"><div class="empty-row">No enquiries received yet.</div></div>'; return; } const rows = state.enquiries.map((e) => ` <tr> <td>${esc(e.id)}</td> <td><strong>${esc(e.name)}</strong></td> <td>${esc(e.phone)}</td> <td>${esc(e.message)}</td> </tr>`).join(''); box.innerHTML = `<div class="table-wrap"><table> <thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Message</th></tr></thead> <tbody>${rows}</tbody> </table></div>`; } function asList(payload) { if (Array.isArray(payload)) return payload; if (payload && Array.isArray(payload.data)) return payload.data; if (payload && Array.isArray(payload.items)) return payload.items; return []; } async function checkHealth() { const pill = document.getElementById('health-indicator'); const txt = document.getElementById('health-text'); try { const res = await fetch('api/health'); if (!res.ok) throw new Error('HTTP ' + res.status); pill.className = 'health-pill online'; txt.textContent = 'API online'; } catch (_) { pill.className = 'health-pill offline'; txt.textContent = 'API offline'; } } async function loadResource(path, key, renderFn) { try { const res = await fetch(path); if (!res.ok) throw new Error('Failed'); const data = await res.json(); state[key] = asList(data); } catch (_) { state[key] = []; } renderFn(); renderDashboard(); } async function loadAll() { await Promise.all([ loadResource('api/users', 'users', renderUsers), loadResource('api/deposits', 'deposits', renderDeposits), loadResource('api/loans', 'loans', renderLoans), loadResource('api/enquiries', 'enquiries', renderEnquiries) ]); } async function postJson(url, body) { const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); let data = null; try { data = await res.json(); } catch (_) {} if (!res.ok) { throw new Error((data && (data.error || data.message)) || ('Request failed (' + res.status + ')')); } return data; } document.getElementById('register-form').addEventListener('submit', async (e) => { e.preventDefault(); const msgEl = document.getElementById('register-msg'); const fd = new FormData(e.target); try { const created = await postJson('api/users', { name: fd.get('name').trim(), email: fd.get('email').trim(), phone: fd.get('phone').trim(), password: fd.get('password') }); const userObj = (created && created.user) ? created.user : created; if (userObj && (userObj.email || userObj.name)) { state.currentUser = userObj; renderAuthStatus(); } e.target.reset(); setFeedback(msgEl, 'Registered ' + (userObj?.name || userObj?.email || 'member') + ' successfully.', true); await loadResource('api/users', 'users', renderUsers); } catch (err) { setFeedback(msgEl, err.message, false); } }); document.getElementById('login-form').addEventListener('submit', async (e) => { e.preventDefault(); const msgEl = document.getElementById('login-msg'); const fd = new FormData(e.target); try { const resData = await postJson('api/users/login', { email: fd.get('email').trim(), password: fd.get('password') }); const userObj = (resData && resData.user) ? resData.user : resData; state.currentUser = userObj || { email: fd.get('email').trim() }; renderAuthStatus(); e.target.reset(); setFeedback(msgEl, 'Welcome back, ' + (state.currentUser.name || state.currentUser.email) + '.', true); } catch (err) { setFeedback(msgEl, err.message, false); } }); document.getElementById('logout-btn').addEventListener('click', () => { state.currentUser = null; renderAuthStatus(); setFeedback(document.getElementById('login-msg'), 'You have signed out.', true); }); document.getElementById('deposit-form').addEventListener('submit', async (e) => { e.preventDefault(); const msgEl = document.getElementById('deposit-msg'); const fd = new FormData(e.target); try { await postJson('api/deposits', { memberEmail: fd.get('memberEmail').trim(), amount: Number(fd.get('amount')), method: fd.get('method') }); e.target.reset(); setFeedback(msgEl, 'Deposit recorded in KSh.', true); await loadResource('api/deposits', 'deposits', renderDeposits); } catch (err) { setFeedback(msgEl, err.message, false); } }); document.getElementById('loan-form').addEventListener('submit', async (e) => { e.preventDefault(); const msgEl = document.getElementById('loan-msg'); const fd = new FormData(e.target); try { await postJson('api/loans', { memberEmail: fd.get('memberEmail').trim(), amount: Number(fd.get('amount')), reason: fd.get('reason').trim(), status: 'pending' }); e.target.reset(); setFeedback(msgEl, 'Loan request submitted.', true); await loadResource('api/loans', 'loans', renderLoans); } catch (err) { setFeedback(msgEl, err.message, false); } }); document.getElementById('enquiry-form').addEventListener('submit', async (e) => { e.preventDefault(); const msgEl = document.getElementById('enquiry-msg'); const fd = new FormData(e.target); try { await postJson('api/enquiries', { name: fd.get('name').trim(), phone: fd.get('phone').trim(), message: fd.get('message').trim() }); e.target.reset(); setFeedback(msgEl, 'Enquiry sent. Our team will reach out shortly.', true); await loadResource('api/enquiries', 'enquiries', renderEnquiries); } catch (err) { setFeedback(msgEl, err.message, false); } }); document.addEventListener('change', async (e) => { const sel = e.target.closest('[data-loan-status]'); if (!sel) return; const id = sel.getAttribute('data-loan-status'); const status = sel.value; try { const res = await fetch('api/loans/' + encodeURIComponent(id), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status }) }); if (!res.ok) throw new Error('Update failed'); await loadResource('api/loans', 'loans', renderLoans); } catch (err) { setFeedback(document.getElementById('loan-msg'), err.message, false); } }); document.addEventListener('click', async (e) => { const delUser = e.target.closest('[data-del-user]'); if (delUser) { await fetch('api/users/' + encodeURIComponent(delUser.getAttribute('data-del-user')), { method: 'DELETE' }); await loadResource('api/users', 'users', renderUsers); return; } const delDep = e.target.closest('[data-del-deposit]'); if (delDep) { await fetch('api/deposits/' + encodeURIComponent(delDep.getAttribute('data-del-deposit')), { method: 'DELETE' }); await loadResource('api/deposits', 'deposits', renderDeposits); return; } const delLoan = e.target.closest('[data-del-loan]'); if (delLoan) { await fetch('api/loans/' + encodeURIComponent(delLoan.getAttribute('data-del-loan')), { method: 'DELETE' }); await loadResource('api/loans', 'loans', renderLoans); } }); document.getElementById('refresh-all').addEventListener('click', () => { checkHealth(); loadAll(); }); renderAuthStatus(); checkHealth(); loadAll(); })(); </script> <script data-bera-wiring="1">
+(function () {
+'use strict';
+function beraHealth() { return fetch('api/health').then(function (r) { if (!r.ok) { throw new Error('offline'); } return r.json().catch(function () { return null; }); }); }
+function beraLoad_users() { return fetch('api/users').then(function (r) { return r.json().catch(function () { return null; }); }); }
+function beraCreate_users(data) { return fetch('api/users', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) }).then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) { throw new Error((j && (j.error || j.message)) || ('Request failed (' + r.status + ')')); } return j; }); }); }
+function beraLoad_deposits() { return fetch('api/deposits').then(function (r) { return r.json().catch(function () { return null; }); }); }
+function beraCreate_deposits(data) { return fetch('api/deposits', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) }).then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) { throw new Error((j && (j.error || j.message)) || ('Request failed (' + r.status + ')')); } return j; }); }); }
+function beraLoad_loans() { return fetch('api/loans').then(function (r) { return r.json().catch(function () { return null; }); }); }
+function beraCreate_loans(data) { return fetch('api/loans', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) }).then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) { throw new Error((j && (j.error || j.message)) || ('Request failed (' + r.status + ')')); } return j; }); }); }
+function beraLoad_enquiries() { return fetch('api/enquiries').then(function (r) { return r.json().catch(function () { return null; }); }); }
+function beraCreate_enquiries(data) { return fetch('api/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) }).then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) { throw new Error((j && (j.error || j.message)) || ('Request failed (' + r.status + ')')); } return j; }); }); }
+function beraLogin(data) { return fetch('api/users/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) }).then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) { throw new Error((j && (j.error || j.message)) || ('Request failed (' + r.status + ')')); } return j; }); }); }
+function beraRegister(data) { return fetch('api/users', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) }).then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) { throw new Error((j && (j.error || j.message)) || ('Request failed (' + r.status + ')')); } return j; }); }); }
+var BERA_LOADERS = { "users": beraLoad_users, "deposits": beraLoad_deposits, "loans": beraLoad_loans, "enquiries": beraLoad_enquiries };
+var BERA_CREATORS = { "users": beraCreate_users, "deposits": beraCreate_deposits, "loans": beraCreate_loans, "enquiries": beraCreate_enquiries };
+var beraHealthCall = beraHealth;
+var beraLoginCall = beraLogin;
+var beraRegisterCall = beraRegister;
+var BERA_WIRING = {"health":true,"resources":[{"seg":"users","title":"Users","fields":[{"name":"name","type":"text","numeric":false},{"name":"email","type":"email","numeric":false},{"name":"password","type":"password","numeric":false},{"name":"phone","type":"text","numeric":false}],"hasList":true,"hasCreate":true},{"seg":"deposits","title":"Deposits","fields":[{"name":"memberEmail","type":"email","numeric":false},{"name":"amount","type":"number","numeric":true},{"name":"method","type":"text","numeric":false}],"hasList":true,"hasCreate":true},{"seg":"loans","title":"Loans","fields":[{"name":"memberEmail","type":"email","numeric":false},{"name":"amount","type":"number","numeric":true},{"name":"reason","type":"text","numeric":false},{"name":"status","type":"text","numeric":false}],"hasList":true,"hasCreate":true},{"seg":"enquiries","title":"Enquiries","fields":[{"name":"name","type":"text","numeric":false},{"name":"phone","type":"text","numeric":false},{"name":"message","type":"text","numeric":false}],"hasList":true,"hasCreate":true}],"auth":{"login":true,"register":true,"registerSeg":"users"}};
+
+function beraEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function beraItems(j) { if (Array.isArray(j)) return j; if (j && Array.isArray(j.items)) return j.items; if (j && Array.isArray(j.data)) return j.data; if (j && typeof j === 'object') return [j]; return []; }
+function beraMeta(el) { return String((el && el.id) || '') + ' ' + String((el && el.className) || ''); }
+function beraFindList(seg) {
+  var el = document.querySelector('[data-bera-list="' + seg + '"]');
+  if (el) return el;
+  el = document.getElementById(seg + '-list') || document.getElementById(seg);
+  if (el) return el;
+  try { el = document.querySelector('.' + seg + '-list'); } catch (e) { el = null; }
+  if (el) return el;
+  var tables = document.querySelectorAll('table');
+  for (var i = 0; i < tables.length; i++) {
+    if (beraMeta(tables[i]).toLowerCase().indexOf(seg) >= 0) { var tb = tables[i].querySelector('tbody'); if (tb) return tb; }
+  }
+  var tbs = document.querySelectorAll('tbody');
+  for (var j = 0; j < tbs.length; j++) {
+    var p = tbs[j].parentElement;
+    while (p && p !== document.body) { if (beraMeta(p).toLowerCase().indexOf(seg) >= 0) return tbs[j]; p = p.parentElement; }
+  }
+  return null;
+}
+function beraSection(seg, title) {
+  var s = document.querySelector('section[data-bera-auto="' + seg + '"]');
+  if (s) return s;
+  s = document.createElement('section');
+  s.setAttribute('data-bera-auto', seg);
+  s.innerHTML = '<h2>' + beraEsc(title) + '</h2><div data-bera-host="1"></div>';
+  document.body.appendChild(s);
+  return s;
+}
+function beraRender(res) {
+  var loader = BERA_LOADERS[res.seg];
+  if (!loader) return;
+  loader().then(function (j) {
+    var items = beraItems(j);
+    var host = beraFindList(res.seg);
+    if (!host) host = beraSection(res.seg, res.title).querySelector('[data-bera-host]');
+    if (!host) return;
+    var fields = res.fields.map(function (f) { return f.name; });
+    if (!fields.length && items.length) fields = Object.keys(items[0] || {});
+    if (host.tagName === 'TBODY') {
+      host.innerHTML = items.map(function (it) { return '<tr>' + fields.map(function (f) { return '<td>' + beraEsc(it ? it[f] : '') + '</td>'; }).join('') + '</tr>'; }).join('');
+    } else {
+      host.innerHTML = items.length ? items.map(function (it) { return '<div class="bera-item">' + fields.map(function (f) { return '<div><strong>' + beraEsc(f) + ':</strong> ' + beraEsc(it ? it[f] : '') + '</div>'; }).join('') + '</div>'; }).join('') : '<p>No items yet.</p>';
+    }
+  }).catch(function () {});
+}
+function beraFormValues(form, res) {
+  var data = {};
+  var numeric = {};
+  if (res) res.fields.forEach(function (f) { if (f.numeric) numeric[f.name] = true; });
+  var fd = new FormData(form);
+  fd.forEach(function (v, k) { if (typeof v === 'string') data[k] = (numeric[k] && v !== '' && !isNaN(Number(v))) ? Number(v) : v; });
+  return data;
+}
+function beraSay(form, msg, ok) {
+  var el = form.querySelector('[data-bera-status]');
+  if (!el && form.parentElement) {
+    var near = form.parentElement.querySelector('[data-bera-status]');
+    if (near && !near.closest('form')) el = near;
+  }
+  if (!el) { el = document.createElement('p'); el.setAttribute('data-bera-status', '1'); form.appendChild(el); }
+  el.textContent = msg;
+  el.style.color = ok ? 'green' : 'red';
+}
+function beraFindCreateForm(res) {
+  var f = document.querySelector('form[data-bera-form="' + res.seg + '"]') || document.getElementById(res.seg + '-form');
+  if (f) return f;
+  var forms = document.querySelectorAll('form');
+  for (var i = 0; i < forms.length; i++) {
+    var meta = (beraMeta(forms[i]) + ' ' + String(forms[i].getAttribute('action') || '')).toLowerCase();
+    if (meta.indexOf(res.seg) >= 0) return forms[i];
+  }
+  return null;
+}
+function beraBuildForm(res) {
+  var form = document.createElement('form');
+  form.setAttribute('data-bera-form', res.seg);
+  form.innerHTML = res.fields.map(function (f) { return '<label>' + beraEsc(f.name) + ' <input name="' + beraEsc(f.name) + '" type="' + f.type + '"></label> '; }).join('') + '<button type="submit">Save</button>';
+  return form;
+}
+function beraWireCreate(res, form) {
+  var create = BERA_CREATORS[res.seg];
+  if (!create || !form || form.getAttribute('data-bera-wired')) return;
+  form.setAttribute('data-bera-wired', '1');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    create(beraFormValues(form, res)).then(function () { beraSay(form, 'Saved', true); try { form.reset(); } catch (e) {} beraRender(res); })
+      .catch(function (err) { beraSay(form, String((err && err.message) || err || 'Save failed'), false); });
+  });
+}
+function beraFormMentions(form, re) {
+  var meta = (beraMeta(form) + ' ' + String(form.getAttribute('action') || '')).toLowerCase();
+  return re.test(meta);
+}
+function beraHasPassword(form) { return !!form.querySelector('input[type="password"]'); }
+function beraFindRegisterForm() {
+  var f = document.querySelector('form[data-bera-form="register"]') || document.getElementById('register-form') || document.getElementById('registerForm');
+  if (f) return f;
+  var forms = document.querySelectorAll('form');
+  for (var i = 0; i < forms.length; i++) { if (beraFormMentions(forms[i], /register|sign[-_ ]?up/) && beraHasPassword(forms[i])) return forms[i]; }
+  return null;
+}
+function beraFindLoginForm(registerForm) {
+  var f = document.querySelector('form[data-bera-form="login"]') || document.getElementById('login-form') || document.getElementById('loginForm');
+  if (f && f !== registerForm) return f;
+  var forms = document.querySelectorAll('form');
+  var i;
+  for (i = 0; i < forms.length; i++) { if (forms[i] !== registerForm && beraHasPassword(forms[i]) && beraFormMentions(forms[i], /login|sign[-_ ]?in/)) return forms[i]; }
+  for (i = 0; i < forms.length; i++) { if (forms[i] !== registerForm && beraHasPassword(forms[i])) return forms[i]; }
+  return null;
+}
+function beraAuthValues(form) {
+  var data = beraFormValues(form, null);
+  if (data.email === undefined || data.password === undefined) {
+    var inputs = form.querySelectorAll('input');
+    for (var i = 0; i < inputs.length; i++) {
+      var type = String(inputs[i].getAttribute('type') || 'text').toLowerCase();
+      var hint = (String(inputs[i].name || '') + ' ' + String(inputs[i].id || '')).toLowerCase();
+      if (type === 'password' && data.password === undefined) data.password = inputs[i].value;
+      else if ((type === 'email' || /email|user/.test(hint)) && data.email === undefined) data.email = inputs[i].value;
+    }
+  }
+  return data;
+}
+function beraWireLogin(form) {
+  if (!beraLoginCall || !form || form.getAttribute('data-bera-wired')) return;
+  form.setAttribute('data-bera-wired', '1');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var data = beraAuthValues(form);
+    beraLoginCall(data).then(function (j) {
+      var user = (j && j.user) || j || {};
+      try { localStorage.setItem('beraUser', JSON.stringify(user)); } catch (e) {}
+      var who = user.email || data.email || user.name || '';
+      var els = document.querySelectorAll('[data-bera-auth-status], #auth-status');
+      for (var i = 0; i < els.length; i++) els[i].textContent = 'Signed in as ' + who;
+      beraSay(form, 'Signed in as ' + who, true);
+    }).catch(function (err) { beraSay(form, String((err && err.message) || err || 'Login failed'), false); });
+  });
+}
+function beraWireRegister(form, res) {
+  if (!beraRegisterCall || !form || form.getAttribute('data-bera-wired')) return;
+  form.setAttribute('data-bera-wired', '1');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    beraRegisterCall(beraFormValues(form, res)).then(function () { beraSay(form, 'Registered', true); try { form.reset(); } catch (e) {} if (res) beraRender(res); })
+      .catch(function (err) { beraSay(form, String((err && err.message) || err || 'Registration failed'), false); });
+  });
+}
+function beraSetHealth(ok) {
+  var els = document.querySelectorAll('[data-bera-health], #health, .health-badge, #health-status');
+  for (var i = 0; i < els.length; i++) els[i].textContent = ok ? 'Online' : 'Offline';
+}
+function beraInitHealth() {
+  if (!BERA_WIRING.health || !beraHealthCall) return;
+  beraHealthCall().then(function () { beraSetHealth(true); }).catch(function () { beraSetHealth(false); });
+}
+function beraInitLists() {
+  BERA_WIRING.resources.forEach(function (res) { if (res.hasList) beraRender(res); });
+}
+function beraInitForms() {
+  var registerForm = BERA_WIRING.auth.register ? beraFindRegisterForm() : null;
+  BERA_WIRING.resources.forEach(function (res) {
+    if (!res.hasCreate) return;
+    var form = beraFindCreateForm(res);
+    if (form && registerForm && form === registerForm) form = null;
+    if (!form) {
+      if (BERA_WIRING.auth.registerSeg === res.seg) return;
+      form = beraBuildForm(res);
+      beraSection(res.seg, res.title).appendChild(form);
+    }
+    beraWireCreate(res, form);
+  });
+}
+function beraInitAuth() {
+  var need = BERA_WIRING.auth;
+  if (!need.login && !need.register) return;
+  var usersRes = null;
+  BERA_WIRING.resources.forEach(function (r) { if (r.seg === need.registerSeg) usersRes = r; });
+  var registerForm = need.register ? beraFindRegisterForm() : null;
+  var loginForm = need.login ? beraFindLoginForm(registerForm) : null;
+  if ((need.register && !registerForm) || (need.login && !loginForm)) {
+    var sec = document.querySelector('section[data-bera-auto="auth"]');
+    if (!sec) { sec = document.createElement('section'); sec.setAttribute('data-bera-auto', 'auth'); sec.innerHTML = '<h2>Account</h2>'; document.body.appendChild(sec); }
+    if (need.register && !registerForm) {
+      registerForm = beraBuildForm(usersRes || { seg: 'register', title: 'Register', fields: [{ name: 'name', type: 'text', numeric: false }, { name: 'email', type: 'email', numeric: false }, { name: 'password', type: 'password', numeric: false }] });
+      registerForm.setAttribute('data-bera-form', 'register');
+      sec.appendChild(registerForm);
+    }
+    if (need.login && !loginForm) {
+      loginForm = document.createElement('form');
+      loginForm.setAttribute('data-bera-form', 'login');
+      loginForm.innerHTML = '<label>email <input name="email" type="email"></label> <label>password <input name="password" type="password"></label> <button type="submit">Login</button>';
+      sec.appendChild(loginForm);
+    }
+  }
+  if (registerForm && need.register) beraWireRegister(registerForm, usersRes);
+  if (loginForm && need.login) beraWireLogin(loginForm);
+}
+function beraInit() {
+  try { beraInitHealth(); } catch (e) {}
+  try { beraInitLists(); } catch (e) {}
+  try { beraInitForms(); } catch (e) {}
+  try { beraInitAuth(); } catch (e) {}
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', beraInit); else beraInit();
+
+})();
+</script>
+</body> </html>
