@@ -1,0 +1,13 @@
+{
+  "name": "chamasave-c364",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Green-and-white Kenyan chama and SACCO savings, deposit, loan, and member management app.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.12.0"
+  }
+}
